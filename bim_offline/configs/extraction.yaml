@@ -1,0 +1,45 @@
+# M_sem / G_occ / R_map / L_map / C_map / D_map / G_dist 提取参数
+
+m_sem:
+  points_per_m2: 500              # 每平方米采样点数，500 ≈ 4.5cm 间距
+  max_points_per_element: 2000    # 控制大面片采样上限，避免 M_sem 过密
+  seed: 42                        # 固定随机种子，保证产物可复现
+  z_slice_for_normal_check: 1.0   # 校验法向量朝向时用的横切高度（m）
+
+g_occ:
+  resolution: 0.10                # m/cell
+  margin_m: 0.5                   # bbox 外扩，留 unknown 边
+  z_slice: 1.0                    # 取这个高度切片作为 footprint（避开地板/天花/家具）
+  base_raster_buffer_m: 0.05      # 只用于栅格化 free 区，连通门洞处的楼板边界
+  occupied_raster_buffer_m: 0.05  # 栅格化前半格保守膨胀，避免薄墙漏烧
+
+r_map:
+  min_room_area_m2: 1.0           # 小于这个的连通块当噪声丢
+  door_search_radius_m: 1.0       # 门两端找房间的搜索半径
+
+l_map:
+  min_wall_length_m: 0.20         # 短于这个的墙线丢弃
+  use_axis_curve: true            # 优先 IFCWALLSTANDARDCASE.Axis；false 则退化到 footprint 中线
+  storey_z_padding_m: 0.20        # storey z_range 上下扩展
+
+c_map:
+  corner_merge_eps_m: 0.05        # 距离 < eps 的角点合并
+  endpoint_extension_m: 0.10      # 端点延长以补足角点（处理 BIM 中墙没完全贴合的情况）
+  intersection_within_segment: true  # 只保留落在两条墙线段内部的交点；false 则保留延长线交点
+
+d_map:
+  bin_size_m: 0.10                # v1.2: 0.02→0.10, 配合 hough 端 ±1 邻域查询，吸收 scan 角点 ~10cm 抖动
+  hash_strategy: side_lengths_only_v1
+  knn_for_triplets: 8             # 每个角点找最近 K 个邻居组三元组；< 1 则全枚举
+  min_triangle_perimeter_m: 3.0   # v1.1: 9.0→3.0, 让 scan 的均衡小三角形能进 D_map（209 init 实测 v1 hash_hits=0）
+  max_triangle_perimeter_m: 30.0  # 太大的不稳定（一帧扫描里看不全），丢
+
+g_dist:
+  free_value: 0                   # G_occ 中的 free 标记
+  occupied_value: 1               # G_occ 中的 occupied 标记
+  unknown_treated_as: free        # unknown(255) 当 free 处理（计算距离场时）
+
+viz:
+  figure_dpi: 120
+  show_normals: false             # M_sem 法向量箭头开关（耗时）
+  save_dir: /home/zyj/bim_ws/bim_offline/output/viz

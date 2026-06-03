@@ -1,0 +1,9 @@
+# Request
+uint8 ACTION_START = 1
+uint8 ACTION_STOP = 2
+uint8 ACTION_RESET = 3
+uint8 action
+---
+# Response
+bool success
+string message

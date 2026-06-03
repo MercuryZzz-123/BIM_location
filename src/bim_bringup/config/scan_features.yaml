@@ -1,0 +1,36 @@
+bim_scan_features:
+  ros__parameters:
+    window:
+      min_frames_for_first_try: 20
+      retry_interval_s: 0.5
+      max_window_seconds: 20.0
+      mode: A
+
+    filter:
+      z_floor_m: 0.20
+      z_ceiling_m: 2.50
+      max_range_m: 12.0
+      voxel_size_m: 0.05
+
+    raster:
+      resolution_2d_m: 0.05
+      # realbag profile: use 3 for true Mid-360 density; raycast tests used 1 in the last round.
+      min_points_per_cell: 3
+
+    hough:
+      vote_threshold: 20
+      min_line_length_m: 0.80
+      max_line_gap_m: 0.30
+
+    line_merge:
+      # realbag profile: stricter merge; raycast tests used 10.0 deg / 0.30 m.
+      merge_angle_deg: 5.0
+      merge_dist_m: 0.10
+      merge_endpoint_gap_m: 0.50
+
+    corner:
+      # realbag profile: stricter corner dedup; raycast tests used 0.20 m.
+      corner_merge_eps_m: 0.05
+      endpoint_extension_m: 0.10
+      intersection_within_segment: true
+      use_endpoints: false

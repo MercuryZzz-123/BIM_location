@@ -1,0 +1,68 @@
+bim_plane_init:
+  ros__parameters:
+    data:
+      bim_data_dir: "/home/zyj/bim_ws/bim_offline/output"
+
+    frames:
+      map_frame: "map_bim"
+      base_frame: "base_link"
+      lidar_frame: "livox_frame"
+
+    accumulation:
+      duration_s: 20.0
+
+    filter:
+      z_min_m: 0.20
+      z_max_m: 2.50
+      r_min_m: 0.5
+      r_max_m: 12.0
+      voxel_size_m: 0.08
+
+    extrinsic:
+      fallback_roll_rad: 0.0
+      fallback_pitch_rad: 0.5139946
+      fallback_yaw_rad: 0.0
+      fallback_x_m: 0.12057
+      fallback_y_m: 0.02329
+      fallback_z_m: 0.30881
+
+    ransac:
+      distance_threshold_m: 0.05
+      max_iterations: 300
+      min_inliers: 300
+      max_planes: 8
+      vertical_abs_nz_max: 0.20
+      merge_angle_deg: 5.0
+      merge_offset_m: 0.12
+
+    bim:
+      use_m_sem_wall_refinement: false
+      m_sem_refine_min_points: 200
+      m_sem_refine_max_angle_deg: 15.0
+
+    matching:
+      min_pair_angle_deg: 20.0
+      max_normal_angle_deg: 10.0
+      max_geometric_candidates: 500
+
+    validation:
+      max_points: 20000
+      wall_inlier_dist_m: 0.18
+      wall_inlier_ratio_thresh: 0.35
+      mean_residual_thresh_m: 0.18
+      top_icp_candidates: 30
+
+    icp:
+      max_iter: 10
+      max_correspondence_m: 0.50
+      convergence_xy_m: 1.0e-4
+      convergence_yaw_rad: 1.0e-4
+      l_map_grid_cell_m: 0.50
+      min_correspondences: 50
+
+    output:
+      write_candidates: true
+      output_dir: "/home/zyj/bim_ws/outputs123/plane_init/latest"
+      max_candidates: 50
+      write_debug_cloud: true
+      max_debug_points: 50000

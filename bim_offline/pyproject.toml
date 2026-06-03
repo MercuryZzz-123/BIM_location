@@ -1,0 +1,23 @@
+[project]
+name = "bim_offline"
+version = "0.2.0"
+description = "Offline BIM preprocessing for BIM-based LiDAR localization"
+requires-python = ">=3.10"
+dependencies = [
+    "ifcopenshell",
+    "numpy",
+    "scipy",
+    "shapely",
+    "open3d",
+    "networkx",
+    "pyyaml",
+    "matplotlib",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bim_offline*"]

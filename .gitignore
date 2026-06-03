@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+install/
+log/
+
+# ROS2 colcon
+src/build/
+src/install/
+src/log/
+
+# Data products
+bim_offline/output/**
+!bim_offline/output/.gitkeep
+data/bags/**
+!data/bags/.gitkeep
+data/gt_poses/**
+!data/gt_poses/.gitkeep
+tools_eval/raycast_sim/output/**
+!tools_eval/raycast_sim/output/.gitkeep
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# big files / products (added 2026-06-03)
+output/
+outputs123/
+rosbag/
+*.pptx
+
+# private real data - keep out of public repo (2026-06-03)
+*.ifc
+docs/m2_map_server_rviz.png
+docs/rooms_labeled.png

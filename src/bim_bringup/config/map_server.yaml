@@ -1,0 +1,10 @@
+bim_map_server:
+  ros__parameters:
+    bim_data_dir: /home/zyj/bim_ws/bim_offline/output
+    publish_M_sem: true
+    M_sem_downsample_voxel: 0.10
+    publish_G_occ: true
+    publish_G_dist: true
+    publish_L_map: true
+    publish_C_map: true
+    heartbeat_rate_hz: 1.0

@@ -1,0 +1,12 @@
+# 所有路径相对 bim_ws/ 根目录，或绝对路径
+
+# 输入：IFC 文件（自包含路线：bim_offline/ 直接从 IFC 重新生成所有产物）
+ifc_path: /home/zyj/Report_Friday/all_room_changed2.ifc
+# 如果把 IFC 移到 bim_ws/data/bim/ 下，改成：
+# ifc_path: /home/zyj/bim_ws/data/bim/all_room_changed2.ifc
+
+# 输出：本工作区产物（M_sem / G_occ / R_map / L_map / C_map / D_map / G_dist）
+output_dir: /home/zyj/bim_ws/bim_offline/output
+
+# 楼层选择（F2）
+storey_selector: "F2"   # name / GlobalId / index 都可以

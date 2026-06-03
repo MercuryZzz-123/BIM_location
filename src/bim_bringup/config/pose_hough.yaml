@@ -1,0 +1,45 @@
+bim_pose_hough:
+  ros__parameters:
+    data:
+      bim_data_dir: "/home/zyj/bim_ws/bim_offline/output"
+
+    triangle:
+      knn_for_triplets: 8
+      min_triangle_perimeter_m: 3.0
+      max_triangle_perimeter_m: 30.0
+
+    hash:
+      bin_size_m: 0.10
+      strategy: "side_lengths_only_v1"
+      # ±N bin 邻域查询. 0 = 单点精确查 (旧行为). 1 = 3³=27 邻居.
+      # 与 bin_size_m 配合吸收 scan 角点 ~10cm 抖动.
+      neighbor_radius: 1
+
+    procrustes:
+      residual_threshold_m2: 0.05
+      chirality_tolerance: 1.0e-3
+
+    hough:
+      dx_m: 0.20
+      dy_m: 0.20
+      dyaw_deg: 2.0
+      splat_neighborhood: 1
+
+    corner_direction_filter:
+      # Hash 仍只用边长; Umeyama 后用 scan/C_map 角点入射墙方向做二级一致性过滤.
+      enabled: true
+      max_error_deg: 25.0
+      min_matched_vertices: 2
+
+    top_k:
+      K: 50
+      nms_bin_distance: 2
+      # hough 只做宽召回 shortlist; support/coverage 低的候选由
+      # corner_direction_filter + verifier 的 wall/free-space/line/ICP 硬判定处理.
+      min_support_count: 1
+      min_coverage_m: 0.0
+
+    output:
+      write_candidates: true
+      output_dir: "/home/zyj/bim_ws/outputs123/hough_init/latest"
+      max_candidates: 50

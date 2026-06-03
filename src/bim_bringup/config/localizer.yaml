@@ -1,0 +1,101 @@
+bim_localizer:
+  ros__parameters:
+    init:
+      init_source: "yaml"
+      initial_pose:
+        x: -5.091514
+        y: -13.763440
+        yaw_rad: 0.004486
+      initial_pose_topic: "/bim/init_pose"
+
+    data:
+      bim_data_dir: "/home/zyj/bim_ws/bim_offline/output"
+      load_l_map: true
+      load_g_dist: true
+      load_g_occ: true
+      load_r_map: true
+      load_c_map: false
+      load_d_map: false
+
+    filter:
+      z_floor_m: 0.20
+      z_ceiling_m: 2.50
+      z_frame: "base_link"
+      r_min_m: 0.5
+      r_max_m: 12.0
+      voxel_size_m: 0.10
+
+    icp:
+      max_iter: 10
+      max_correspondence_m: 0.50
+      convergence_xy_m: 1.0e-4
+      convergence_yaw_rad: 1.0e-4
+      l_map_grid_cell_m: 0.50
+      motion_prior_enable: true
+      motion_prior_xy_sigma_m: 0.20
+      motion_prior_yaw_sigma_rad: 0.10
+
+    quality:
+      inlier_dist_m: 0.30
+      inlier_ratio_thresh: 0.50
+      mean_residual_thresh_m: 0.15
+      cov_trace_thresh: 0.05
+      free_space_consistency_thresh: 0.85
+      free_space_safe_dist_m: 0.30
+      free_space_ray_step_m: 0.10
+      free_space_ray_endpoint_margin_m: 0.20
+      free_space_ray_safe_dist_m: 0.05
+      free_space_ray_max_rays: 512
+      inlier_ratio_denominator: "correspondences"
+      free_space_mode: "ray_clearance"
+
+    state_machine:
+      n_lost_frames: 5
+      n_recover_frames: 3
+      max_lost_seconds: 30.0
+      first_frame_grace: true
+
+    relocalize:
+      enable_layer1: false
+      layer1_xy_range_m: 0.5
+      layer1_yaw_range_deg: 15.0
+      enable_layer2: false
+      layer2_seeds: 200
+      enable_layer3: false
+
+    imu:
+      enable: true
+      topic: "/livox/imu"
+      buffer_seconds: 5.0
+      max_time_gap_s: 0.20
+
+    predict:
+      velocity_lpf_alpha: 0.3
+      max_velocity_xy_mps: 2.0
+      max_velocity_yaw_rad_s: 1.5
+      use_imu_yaw: true
+
+    deskew:
+      yaw_only: true
+
+    tf:
+      publish_mode: "direct"
+      parent_frame: "map_bim"
+      child_frame: "base_link"
+      publish_rate_hz: 10.0
+      freeze_on_lost: true
+
+    status:
+      publish_rate_hz: 5.0
+      state_publish_rate_hz: 1.0
+
+    odom:
+      publish: true
+      topic: "/bim/odom"
+      publish_rate_hz: 10.0
+      twist_covariance_xy: 0.25
+      twist_covariance_yaw: 0.25
+
+    output:
+      write_debug_csv: false
+      debug_csv_path: "/tmp/bim_localizer_debug.csv"

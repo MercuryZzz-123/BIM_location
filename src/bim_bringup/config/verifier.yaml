@@ -1,0 +1,61 @@
+bim_verifier:
+  ros__parameters:
+    data:
+      bim_data_dir: "/home/zyj/bim_ws/bim_offline/output"
+
+    topics:
+      scan_features: "/bim/scan_features"
+      init_candidates: "/bim/init_candidates"
+      localization_status: "/bim/localization_status"
+      init_pose: "/bim/init_pose"
+
+    room_containment:
+      enabled: true
+
+    wall_alignment:
+      tau_wall_m: 0.20
+      sample_spacing_m: 0.20
+      sample_count: 5000
+      # 当前 ScanFeatures2D 只提供抽象墙线段, 不是原始 P_win 点云;
+      # G_dist 硬门限先按 realbag 实测从 spec 0.30 放宽到 0.25.
+      min_inlier_ratio: 0.25
+
+    free_space:
+      ray_sample_count: 500
+      ray_end_buffer_m: 0.10
+      dda_step_factor: 0.5
+      # 用线段插值点做 raycast 会比原始 hit points 更容易穿墙, 先放宽硬门限,
+      # 保留 conflict_ratio 进综合分数继续惩罚.
+      max_conflict_ratio: 0.45
+
+    line_alignment:
+      # 对 scan 墙线中点查最近 BIM 墙线, 同时要求方向一致; 比点到墙距离
+      # 更能压制屏风/家具线段和走廊重复结构导致的假候选.
+      max_midpoint_dist_m: 0.50
+      max_angle_deg: 12.0
+      min_inlier_ratio: 0.10
+
+    short_icp:
+      sample_count: 2000
+      max_iterations: 10
+      convergence_dx: 1.0e-3
+      icp_search_radius_m: 0.50
+      min_inliers: 50
+      max_delta_translation_m: 1.0
+      max_delta_yaw_deg: 10.0
+      max_residual_median_m: 0.20
+
+    score:
+      weight_wall_inlier: 1.0
+      weight_line_alignment: 1.0
+      weight_icp_inlier: 0.5
+      weight_free_conflict: -1.0
+      weight_wall_dist_norm: -0.5
+
+    decision:
+      S_pass: 0.30
+      S_margin: 0.15
+
+    output:
+      publish_init_pose: true
+      diag_top_k: 10

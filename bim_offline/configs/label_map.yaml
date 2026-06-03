@@ -1,0 +1,47 @@
+# int class_id ↔ str label 映射
+# 现有 bim_point_cloud.npz 用 int class_id；v0.2 改用字符串 label。
+# 此表用于：
+#   (1) ifc_to_sem_cloud.py 输出 label 列时按 IFC 类型查
+#   (2) 读 legacy npz 时把 int 翻译回 str
+
+ifc_type_to_label:
+  IfcWall:              wall
+  IfcWallStandardCase:  wall
+  IfcColumn:            column
+  IfcDoor:              door
+  IfcWindow:            window
+  # IfcSlab 的拆分规则在 slab_split 下方定义
+  IfcBeam:              beam
+  IfcCovering:          covering
+  IfcRailing:           railing
+
+# IfcSlab 拆分
+# 调研结果（2026-05-13，inspect_ifc 输出）：
+#   - all_room_changed2.ifc 中 9 块 Slab 全部 PredefinedType=FLOOR，全部 F2
+#   - F2 没有天花板 Slab（F2 的天花其实是 F3 的 FLOOR）
+#   - 决策：不为 F2 配准天花板（方案 A）。Mid-360 主要扫墙+地，6-DoF 由墙+地完整约束。
+slab_split:
+  mode: by_predefined_type   # 可选：by_predefined_type / by_z / by_object_type
+  by_predefined_type:
+    FLOOR: floor
+    ROOF: ceiling
+    BASESLAB: floor
+    LANDING: slab_other
+  # by_z 保留作为 fallback（用于 legacy npz 翻译，因其无 PredefinedType 信息）
+  by_z:
+    floor_z_max: 0.5
+    ceiling_z_min: 3.0     # 实际不会触发（F2 storey 过滤已剔除 F3 slabs）
+
+# 旧 int class_id 反查（来自 bim_to_point_cloud.py 的 class_id_map）
+legacy_class_id_to_ifc_type:
+  1: IfcWall
+  2: IfcWallStandardCase
+  3: IfcColumn
+  4: IfcSlab
+  5: IfcDoor
+
+# 稳定性标签
+stability_id:
+  hard: 1
+  semi: 2
+  dynamic: 3
